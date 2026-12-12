@@ -6,6 +6,7 @@ UtilsGGSV provides utility functions for plotting in R using `ggplot2`.
 This vignette demonstrates the main functions of the package.
 
 ``` r
+
 library(UtilsGGSV)
 library(ggplot2)
 library(magrittr)
@@ -21,6 +22,7 @@ visualizing relationships between groups of measurements.
 ### Basic Usage
 
 ``` r
+
 set.seed(3)
 response_vec_a <- rnorm(5)
 response_tbl <- data.frame(
@@ -48,6 +50,7 @@ ggcorr(
 You can display multiple correlation coefficients simultaneously:
 
 ``` r
+
 ggcorr(
   data = response_tbl %>% dplyr::filter(group %in% c("a", "b")),
   grp = "group",
@@ -65,6 +68,7 @@ When comparing more than two groups, the function creates pairwise
 comparisons:
 
 ``` r
+
 ggcorr(
   data = response_tbl,
   grp = "group",
@@ -82,6 +86,7 @@ The concordance correlation coefficient is useful when assessing
 agreement between two methods:
 
 ``` r
+
 ggcorr(
   data = response_tbl %>% dplyr::filter(group %in% c("a", "b")),
   grp = "group",
@@ -100,6 +105,7 @@ ggcorr(
 Text placement, font size, and other visual elements can be customized:
 
 ``` r
+
 ggcorr(
   data = response_tbl %>% dplyr::filter(group %in% c("a", "b")),
   grp = "group",
@@ -124,6 +130,7 @@ ggcorr(
 The text placement remains consistent even when axes are transformed:
 
 ``` r
+
 ggcorr(
   data = response_tbl %>% dplyr::mutate(response = abs(response + 1)^4),
   grp = "group",
@@ -145,6 +152,7 @@ The `axis_limits` function helps manage axis limits, particularly useful
 for forcing equal limits on both axes or expanding axis coordinates.
 
 ``` r
+
 data("cars", package = "datasets")
 
 p0 <- ggplot(cars, aes(speed, dist)) +
@@ -180,6 +188,7 @@ The `add_text_column` function adds text annotations to plots at
 consistent positions, regardless of underlying axis transformations.
 
 ``` r
+
 data_mod <- data.frame(x = rnorm(mean = 1, 10)^2)
 data_mod$y <- data_mod$x * 3 + rnorm(10, sd = 0.5)
 fit <- lm(y ~ x, data = data_mod)
@@ -237,6 +246,7 @@ apply k-means clustering to bill and flipper measurements, then explore
 the clusters using each function.
 
 ``` r
+
 set.seed(42)
 penguins <- palmerpenguins::penguins
 penguins <- penguins[complete.cases(penguins[
@@ -259,6 +269,7 @@ not in the cluster. Clusters and variables are ordered along the axes
 via hierarchical clustering.
 
 ``` r
+
 plot_cluster_heatmap(penguins, cluster = "cluster", vars = vars_penguin)
 ```
 
@@ -285,6 +296,7 @@ override the automatic selection for any group count by setting
 `palette_cluster` explicitly:
 
 ``` r
+
 # Force the Paired palette for the 3-cluster solution
 plot_cluster_density(
   penguins,
@@ -310,6 +322,7 @@ population. The `density` argument controls what is shown:
 #### Overall and per-cluster density curves (default)
 
 ``` r
+
 plot_cluster_density(
   penguins,
   cluster = "cluster",
@@ -323,6 +336,7 @@ plot_cluster_density(
 #### Overall density with cluster median lines
 
 ``` r
+
 plot_cluster_density(
   penguins,
   cluster = "cluster",
@@ -337,6 +351,7 @@ plot_cluster_density(
 #### Per-cluster density curves only
 
 ``` r
+
 plot_cluster_density(
   penguins,
   cluster = "cluster",
@@ -361,6 +376,7 @@ how cluster curves are scaled relative to the overall density:
 - `"free"`: no rescaling (equivalent to `"max_cluster"`).
 
 ``` r
+
 # scale = "max_cluster": natural scale for all curves
 plot_cluster_density(
   penguins,
@@ -384,6 +400,7 @@ argument: `"none"`, `"pca"`, `"tsne"`, and `"umap"`.
 #### PCA projection (default for more than two variables)
 
 ``` r
+
 plot_cluster_scatter(
   penguins,
   cluster = "cluster",
@@ -399,6 +416,7 @@ plot_cluster_scatter(
 When exactly two variables are needed directly as axes:
 
 ``` r
+
 plot_cluster_scatter(
   penguins,
   cluster = "cluster",
@@ -414,6 +432,7 @@ plot_cluster_scatter(
 t-SNE is available when the `Rtsne` package is installed:
 
 ``` r
+
 plot_cluster_scatter(
   penguins,
   cluster = "cluster",
@@ -429,6 +448,7 @@ plot_cluster_scatter(
 UMAP is available when the `umap` package is installed:
 
 ``` r
+
 plot_cluster_scatter(
   penguins,
   cluster = "cluster",
@@ -453,6 +473,7 @@ combined
 figure with variable names as labels.
 
 ``` r
+
 plot_cluster_mst(
   penguins,
   cluster = "cluster",
@@ -470,6 +491,7 @@ The `get_trans` function returns transformation objects from the
 higher roots and `asinh`:
 
 ``` r
+
 get_trans("log10")
 #> Transformer: log-10 [1e-100, Inf]
 get_trans("asinh")

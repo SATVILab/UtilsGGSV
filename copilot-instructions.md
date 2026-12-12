@@ -47,6 +47,7 @@ R package providing utility functions for `ggplot2` plotting.
 ## Before Committing
 
 ``` r
+
 devtools::document()  # Update documentation
 devtools::test()      # Run tests
 devtools::check()     # Full package check

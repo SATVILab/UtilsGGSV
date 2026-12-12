@@ -84,7 +84,7 @@
 - Add `bandwidth` parameter to
   [`plot_cluster_density()`](https://satvilab.github.io/UtilsGGSV/reference/plot_group_density.md)
   with `"hpi_1"` as the new default (plug-in bandwidth via
-  [`ks::hpi()`](https://rdrr.io/pkg/ks/man/Hpi.html)).
+  [`ks::hpi()`](https://mvstat.net/ks/reference/Hpi.html)).
 - Change the default value of the `density` parameter in
   [`plot_cluster_density()`](https://satvilab.github.io/UtilsGGSV/reference/plot_group_density.md)
   from `"overall"` to `"both"`.

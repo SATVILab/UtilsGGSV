@@ -42,6 +42,7 @@ Open an issue labelled *enhancement* and describe:
 2.  Install development dependencies:
 
     ``` r
+
     renv::restore()
     ```
 
@@ -53,6 +54,7 @@ Open an issue labelled *enhancement* and describe:
     WARNINGs, or unexpected NOTEs:
 
     ``` r
+
     devtools::document()
     devtools::test()
     devtools::check()

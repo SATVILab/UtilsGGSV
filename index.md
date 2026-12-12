@@ -41,6 +41,7 @@ Additional helpers round out the toolkit:
 You can install `UtilsGGSV` from [GitHub](https://github.com/) with:
 
 ``` r
+
 if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
 remotes::install_github("SATVILab/UtilsGGSV")
 ```
@@ -48,6 +49,7 @@ remotes::install_github("SATVILab/UtilsGGSV")
 ## Examples
 
 ``` r
+
 library(UtilsGGSV)
 library(ggplot2)
 theme_set(cowplot::theme_cowplot())
@@ -58,6 +60,7 @@ theme_set(cowplot::theme_cowplot())
 The function `ggcorr` plots correlation coefficients:
 
 ``` r
+
 set.seed(3)
 response_vec_a <- rnorm(5)
 response_tbl <- data.frame(
@@ -83,6 +86,7 @@ ggcorr(
 We can display multiple correlation coefficients:
 
 ``` r
+
 ggcorr(
   data = response_tbl %>% dplyr::filter(group %in% c("a", "b")),
   grp = "group",
@@ -97,6 +101,7 @@ ggcorr(
 We can compare more than two groups:
 
 ``` r
+
 ggcorr(
   data = response_tbl,
   grp = "group",
@@ -112,6 +117,7 @@ We can compare more than two groups and multiple correlation
 coefficients:
 
 ``` r
+
 ggcorr(
   data = response_tbl,
   grp = "group",
@@ -127,6 +133,7 @@ Specific functionality to make appropriate plots for the concordance
 correlation coefficient is available:
 
 ``` r
+
 ggcorr(
   data = response_tbl %>% dplyr::filter(group %in% c("a", "b")),
   grp = "group",
@@ -143,6 +150,7 @@ ggcorr(
 Text in table can be moved around and resized:
 
 ``` r
+
 ggcorr(
   data = response_tbl %>% dplyr::filter(group %in% c("a", "b")),
   grp = "group",
@@ -166,6 +174,7 @@ Finally, the text placement is kept consistent when the axes are
 visually transformed:
 
 ``` r
+
 ggcorr(
   data = response_tbl %>% dplyr::mutate(response = abs(response + 1)^4),
   grp = "group",
@@ -191,6 +200,7 @@ limits to pass to
 [`ggplot2::expand_limits`](https://ggplot2.tidyverse.org/reference/expand_limits.html)).
 
 ``` r
+
 data("cars", package = "datasets")
 
 p0 <- ggplot(cars, aes(speed, dist)) +
@@ -223,6 +233,7 @@ Add a column of text easily to a plot, regardless of underlying
 transformation, using `add_text_column`.
 
 ``` r
+
 data_mod <- data.frame(x = rnorm(mean = 1, 10)^2)
 data_mod$y <- data_mod$x * 3 + rnorm(10, sd = 0.5)
 fit <- lm(y ~ x, data = data_mod)
@@ -273,6 +284,7 @@ Note that `add_text_column` places text in the same position, regardless
 of underlying transformation.
 
 ``` r
+
 p <- p +
   scale_y_continuous(
     trans = UtilsGGSV::get_trans("asinh")
@@ -305,6 +317,7 @@ observations not in the cluster. Clusters and variables are ordered by
 hierarchical clustering.
 
 ``` r
+
 set.seed(1)
 cluster_data <- data.frame(
   cluster = rep(paste0("C", 1:3), each = 20),
@@ -329,6 +342,7 @@ cluster density is rescaled so its maximum equals the overall density
 maximum.
 
 ``` r
+
 set.seed(1)
 cluster_data <- data.frame(
   cluster = rep(paste0("C", 1:3), each = 20),
@@ -350,6 +364,7 @@ plot_cluster_density(cluster_data, cluster = "cluster")
 ![](reference/figures/README-plot_cluster_density-2.png)
 
 ``` r
+
 # Both overall and per-cluster densities (scaled to overall maximum)
 plot_cluster_density(cluster_data, cluster = "cluster", density = "both")
 #> $var1
@@ -371,6 +386,7 @@ observations coloured by cluster and median centroids overlaid. When
 more than two variables are supplied it defaults to a PCA projection.
 
 ``` r
+
 set.seed(123)
 example_data <- data.frame(
   cluster = rep(c("A", "B", "C"), each = 20),
@@ -389,6 +405,7 @@ plot_cluster_scatter(example_data, cluster = "cluster")
 Raw variables can also be used directly:
 
 ``` r
+
 plot_cluster_scatter(
   example_data,
   cluster = "cluster",
@@ -413,6 +430,7 @@ supplying `n_col` or `n_row` returns a combined
 figure.
 
 ``` r
+
 set.seed(1)
 cluster_data <- data.frame(
   cluster = rep(paste0("C", 1:3), each = 20),
@@ -429,6 +447,7 @@ plot_list[["var1"]]
 Combine into a grid with variable-name labels:
 
 ``` r
+
 plot_cluster_mst(cluster_data, cluster = "cluster", n_col = 2)
 ```
 
@@ -442,6 +461,7 @@ higher roots (such as cubic and quartic) and adds the `asinh`
 transformation.
 
 ``` r
+
 get_trans("log10")
 #> Transformer: log-10 [1e-100, Inf]
 ```
