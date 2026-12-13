@@ -144,8 +144,8 @@ get_trans <- function(trans) {
       "root_third" = , # nolint
       "root_cube" = scales::trans_new(
         "root_3",
-        transform = function(x) x^(1 / 3),
-        inverse = function(x) ifelse(x <= 0, 0, x^3)
+        transform = function(x) sign(x) * abs(x)^(1 / 3),
+        inverse = function(x) x^3
       ),
       "root_4" = , # nolint
       "root_four" = , # nolint
@@ -158,14 +158,15 @@ get_trans <- function(trans) {
       "root_five" = , # nolint
       "root_fifth" = scales::trans_new(
         "root_5",
-        transform = function(x) x^0.2,
-        inverse = function(x) ifelse(x <= 0, 0, x^5)
+        transform = function(x) sign(x) * abs(x)^0.2,
+        inverse = function(x) x^5
       ),
       "identity" = scales::identity_trans(),
       "log10" = scales::log10_trans(),
       "log2" = scales::log2_trans(),
       "log1p" = scales::log1p_trans(),
       "log" = scales::log_trans(),
+      "pseudo_log" = ,
       "psueudo_log" = scales::pseudo_log_trans(),
       "asinh" = scales::trans_new(
         "asinh",

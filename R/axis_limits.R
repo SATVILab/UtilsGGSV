@@ -177,14 +177,7 @@ axis_limits <- function(p,
         min(range, limits_expand_all),
         max(range, limits_expand_all)
       )
-      for (i in seq_along(limits_expand)) {
-        limits_expand[[i]] <- lims
-      }
-      if (length(limits_expand) == 1) {
-        nm <- setdiff(c("x", "y"), names(limits_expand))
-        limits_expand <- limits_expand %>%
-          append(list(range) %>% stats::setNames(nm))
-      }
+      limits_expand <- list(x = lims, y = lims)
     }
   }
 

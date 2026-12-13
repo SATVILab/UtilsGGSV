@@ -143,3 +143,12 @@ test_that("ggcorr works", {
     p_test$layers[[2]]$data$y
   )
 })
+
+test_that("correlations pair IDs even for shuffled and incomplete groups", {
+  x <- data.frame(.id = c(1:4, 4:1), .grp = rep(c("a","b"), each = 4), .y = c(1:4, 4:1))
+  estimate <- function(d) .ggcorr_results_get_tbl_init(d, c("a","b"), "pearson")
+  expect_equal(unname(estimate(x)$est), 1)
+  expect_equal(unname(estimate(x[-1, ])$est), 1)
+  expect_true(is.na(estimate(x[-1, ])$lb))
+  expect_error(.ggcorr_prep_data(rbind(x, x[1, ]), ".grp", ".y", ".id"), "one observation")
+})

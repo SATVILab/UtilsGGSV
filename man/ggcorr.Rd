@@ -85,7 +85,7 @@ Default is \code{"auto"}.}
 values being correlated between groups.}
 
 \item{id}{character. Name of the column in \code{data} that specifies the subject
-from which multiple measurements were taken.}
+from which multiple measurements were taken. Group and subject keys must be unique and present. Correlations use complete pairs matched by subject.}
 
 \item{est_signif}{numeric. Significant digits for correlation estimates.
 Default is \code{3}.}

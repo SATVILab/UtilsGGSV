@@ -130,3 +130,14 @@ test_that("cluster_merge_bin orig in assign matches input cluster", {
   result <- cluster_merge_bin(mat, cl, list(var1 = 0))
   expect_equal(result$assign$orig, cl)
 })
+
+test_that("merging checks labels and preserves tibble columns", {
+  x <- data.frame(x = 1:4)
+  cl <- rep(c("A", "B"), each = 2)
+  cuts <- list(x = 2)
+  expect_identical(cluster_merge_bin(x, cl, cuts),
+                   cluster_merge_bin(tibble::as_tibble(x), cl, cuts))
+  expect_error(cluster_merge_bin(x, cl[1:2], cuts), "per row")
+  expect_error(cluster_merge_bin(x, cl, list(2)), "names")
+  expect_error(cluster_merge_bin(x, cl, list(x = NA_real_)), "finite")
+})

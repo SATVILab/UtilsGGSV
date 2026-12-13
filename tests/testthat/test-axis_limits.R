@@ -132,7 +132,7 @@ test_that("axis_limits works", {
     p_adj$layers[[2]]$data[2, ] %>%
       as.numeric() %>%
       round(),
-    c(1e4, 9222)
+    c(1e4, 1e4)
   )
 
   # just x-axis
@@ -151,7 +151,7 @@ test_that("axis_limits works", {
     p_adj$layers[[2]]$data[2, ] %>%
       as.numeric() %>%
       round(),
-    c(1e4, 9222)
+    c(1e4, 1e4)
   )
 })
 

@@ -17,7 +17,7 @@
 #' @param y character. Name of the column in `data` that specifies the
 #' values being correlated between groups.
 #' @param id character. Name of the column in `data` that specifies the subject
-#' from which multiple measurements were taken.
+#' from which multiple measurements were taken. Group and subject keys must be unique and present. Correlations use complete pairs matched by subject.
 #' @param corr_method character vector. Correlation method. One or more of
 #' `c("concordance", "pearson", "spearman", "kendall")`. Default is `"spearman"`.
 #' @param label_id logical. If `TRUE`, points labels as given by `data[[id]]`
@@ -239,6 +239,9 @@ ggcorr <- function(data,
   cn_vec[which(cn_vec == y)] <- ".y"
   cn_vec[which(cn_vec == id)] <- ".id"
   colnames(data) <- cn_vec
+  if (anyNA(data$.id) || anyNA(data$.grp) || anyDuplicated(data[c(".grp", ".id")])) {
+    stop("Expected one observation per group and ID with no missing keys.")
+  }
   data
 }
 
@@ -316,6 +319,12 @@ ggcorr <- function(data,
 # ----------------------
 
 .ggcorr_results_get_tbl_init <- function(data, grp_vec, mthd) {
+  # Match the observations by the same ID used for plotting.
+  a <- data[data$.grp == grp_vec[1], , drop = FALSE]
+  b <- data[data$.grp == grp_vec[2], , drop = FALSE]
+  index <- match(a$.id, b$.id)
+  keep <- !is.na(index) & !is.na(a$.y) & !is.na(b$.y[index])
+  data <- rbind(a[keep, , drop = FALSE], b[index[keep], , drop = FALSE])
   switch(mthd,
     "concordance" = .ggcorr_results_get_init_conc(data, grp_vec),
     "pearson" = ,
@@ -371,7 +380,9 @@ ggcorr <- function(data,
     data[[".y"]][data[[".grp"]] == grp_vec[2]],
     method = mthd
   )
-  c(corr$estimate, corr[["conf.int"]], corr[["p.value"]])
+  ci <- corr[["conf.int"]]
+  if (mthd == "pearson" && is.null(ci)) ci <- c(NA_real_, NA_real_)
+  c(corr$estimate, ci, corr[["p.value"]])
 }
 
 # final table 

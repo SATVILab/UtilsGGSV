@@ -430,3 +430,7 @@ The utility function `get_trans` returns `trans` objects (as implemented by the 
 get_trans("log10")
 ```
 
+
+## Development
+
+Open the repository in a devcontainer using `ghcr.io/miguelrodo/devcontainers-main:v1.18.0`. Run `pak::local_install_deps(dependencies = NA)` for required packages. Install optional analysis and test dependencies separately.
