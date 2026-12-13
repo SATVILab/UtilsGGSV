@@ -1,4 +1,8 @@
-# UtilsGGSV (development version)
+# UtilsGGSV 0.12.0
+
+- Pair correlations by subject ID, including when groups have different row orders.
+- Retain one-way nearest-neighbour links when constructing Louvain graphs. This can change cluster assignments.
+- Validate cluster labels and thresholds, preserve signed odd roots and keep equal axes aligned.
 
 - Add `node_fill_by` parameter to `plot_group_mst()` / `plot_cluster_mst()`,
   allowing nodes to be filled by cluster identity (discrete palette) instead
