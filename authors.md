@@ -2,7 +2,8 @@
 
 ## Authors
 
-- **Miguel Rodo**. Maintainer.
+- **Miguel J. Rodo**. Author, maintainer.
+  [](https://orcid.org/0000-0002-2036-4878)
 
 ## Citation
 
@@ -14,7 +15,7 @@ version 0.11.3, <https://satvilab.github.io/UtilsGGSV/>.
 
     @Manual{,
       title = {UtilsGGSV: Utility Functions for ggplot2},
-      author = {Miguel Rodo},
+      author = {Miguel J. Rodo},
       year = {2026},
       note = {R package version 0.11.3},
       url = {https://satvilab.github.io/UtilsGGSV/},

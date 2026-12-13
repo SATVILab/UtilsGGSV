@@ -269,6 +269,30 @@ if (nzchar(precomputed_path) && file.exists(precomputed_path)) {
   }
 }
 #> No pre-computed results found; running simulation grid...
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
+#> Warning in regularize.values(x, y, ties, missing(ties), na.rm = na.rm):
+#> collapsing to unique 'x' values
 ```
 
 ## 3. Visualisations
@@ -397,7 +421,7 @@ if (has_single_pop) {
 | Algorithm     | Median k | Min k | Max k |
 |:--------------|---------:|------:|------:|
 | FlowSOM       |        9 |     9 |     9 |
-| Louvain       |       23 |    22 |    25 |
+| Louvain       |       24 |    22 |    25 |
 | Louvain_merge |        1 |     1 |     1 |
 | SOM_merge     |        1 |     1 |     1 |
 
