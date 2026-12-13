@@ -1,6 +1,15 @@
 # Changelog
 
-## UtilsGGSV (development version)
+## UtilsGGSV 0.12.0
+
+- Pair correlations by subject ID, including when groups have different
+  row orders.
+
+- Retain one-way nearest-neighbour links when constructing Louvain
+  graphs. This can change cluster assignments.
+
+- Validate cluster labels and thresholds, preserve signed odd roots and
+  keep equal axes aligned.
 
 - Add `node_fill_by` parameter to
   [`plot_group_mst()`](https://satvilab.github.io/UtilsGGSV/reference/plot_group_mst.md)
@@ -8,6 +17,7 @@
   [`plot_cluster_mst()`](https://satvilab.github.io/UtilsGGSV/reference/plot_group_mst.md),
   allowing nodes to be filled by cluster identity (discrete palette)
   instead of per-variable ECDF percentile (continuous gradient).
+
 - Add tiered automatic colour palette for all `plot_cluster_*` and
   `plot_group_*` functions: Okabe-Ito for up to 8 groups
   (colorblind-safe), ColorBrewer Paired for up to 12, Kelly’s palette
@@ -15,12 +25,16 @@
   palette for up to 31, and `hue_pal()` fallback beyond that. The
   `Polychrome` package is optional; a warning is issued and `hue_pal()`
   is used if it is not installed.
+
 - Fix `devtools::check()` WARNING: documented `...` argument in
   `plot_cluster_*` alias functions.
+
 - Fix `devtools::check()` NOTE: add `^issues$` to `.Rbuildignore`.
+
 - Fix `devtools::check()` NOTE: import
   [`utils::modifyList`](https://rdrr.io/r/utils/modifyList.html) in
   [`plot_group_scatter()`](https://satvilab.github.io/UtilsGGSV/reference/plot_group_scatter.md).
+
 - Add `Depends: R (>= 3.5.0)` to suppress serialised-object build
   warning.
 

@@ -139,7 +139,7 @@ ggcorr(
 
   logical. If `TRUE`, points labels as given by `data[[id]]` are
   displayed using
-  [`ggrepel::geom_text_repel`](https://ggrepel.slowkow.com/reference/geom_text_repel.html).
+  [`ggrepel::geom_text_repel`](https://rdrr.io/pkg/ggrepel/man/geom_text_repel.html).
   Default is `FALSE`.
 
 - label_id_size:

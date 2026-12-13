@@ -176,7 +176,7 @@ plot_cluster_density(.data, cluster, palette_cluster = "auto", ...)
 
   logical. Whether to add on-plot labels at the highest-density peak of
   each group using
-  [`ggrepel::geom_text_repel`](https://ggrepel.slowkow.com/reference/geom_text_repel.html).
+  [`ggrepel::geom_text_repel`](https://rdrr.io/pkg/ggrepel/man/geom_text_repel.html).
   When `density` is `"overall"`, labels are placed at the
   overall-density value at each group's median. Default is `FALSE`.
 

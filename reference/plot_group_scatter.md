@@ -202,7 +202,7 @@ plot_cluster_scatter(
 - ggrepel:
 
   logical. Use
-  [`ggrepel::geom_text_repel`](https://ggrepel.slowkow.com/reference/geom_text_repel.html)
+  [`ggrepel::geom_text_repel`](https://rdrr.io/pkg/ggrepel/man/geom_text_repel.html)
   for centroid labels. Default is `TRUE`.
 
 - font_size:
