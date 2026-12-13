@@ -104,7 +104,9 @@ ggcorr(
 - id:
 
   character. Name of the column in `data` that specifies the subject
-  from which multiple measurements were taken.
+  from which multiple measurements were taken. Group and subject keys
+  must be unique and present. Correlations use complete pairs matched by
+  subject.
 
 - est_signif:
 

@@ -465,3 +465,10 @@ transformation.
 get_trans("log10")
 #> Transformer: log-10 [1e-100, Inf]
 ```
+
+## Development
+
+Open the repository in a devcontainer using
+`ghcr.io/miguelrodo/devcontainers-main:v1.18.0`. Run
+`pak::local_install_deps(dependencies = NA)` for required packages.
+Install optional analysis and test dependencies separately.

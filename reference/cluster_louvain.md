@@ -50,7 +50,8 @@ The function:
 
 3.  Constructs a shared-nearest-neighbour (SNN) graph where the edge
     weight between two observations equals the number of shared
-    neighbours.
+    neighbours, including each observation in its own neighbourhood. A
+    link from either observation creates one undirected edge.
 
 4.  Applies Louvain community detection on the SNN graph.
 
@@ -66,6 +67,6 @@ mat <- matrix(
 cl <- cluster_louvain(mat, k = 10)
 table(cl)
 #> cl
-#>  1  2  3  4  5  6  7 
-#> 18 12 13  7 22 15 13 
+#>  1  2  3  4  5  6 
+#> 25 12 13 21 14 15 
 ```

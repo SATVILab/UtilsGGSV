@@ -93,7 +93,7 @@ Labels are of the form <code>"1"</code>, <code>"2"</code>, etc.</p>
 Euclidean distance (via <code><a href="https://rdrr.io/pkg/FNN/man/get.knn.html" class="external-link">FNN::get.knn()</a></code>).</p></li>
 <li><p>Constructs a shared-nearest-neighbour (SNN) graph where the
 edge weight between two observations equals the number of
-shared neighbours.</p></li>
+shared neighbours, including each observation in its own neighbourhood. A link from either observation creates one undirected edge.</p></li>
 <li><p>Applies Louvain community detection on the SNN graph.</p></li>
 </ol></div>
 
@@ -108,8 +108,8 @@ shared neighbours.</p></li>
 <span class="r-in"><span><span class="va">cl</span> <span class="op">&lt;-</span> <span class="fu">cluster_louvain</span><span class="op">(</span><span class="va">mat</span>, k <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">cl</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> cl</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  1  2  3  4  5  6  7 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 12 13  7 22 15 13 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  1  2  3  4  5  6 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25 12 13 21 14 15 </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
