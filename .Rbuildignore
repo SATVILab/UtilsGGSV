@@ -27,3 +27,5 @@
 ^vignettes/.*\.html$
 ^doc$
 ^Meta$
+^AGENTS\.md$
+^\.agents$
