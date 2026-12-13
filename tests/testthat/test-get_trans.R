@@ -128,7 +128,7 @@ test_that("get_trans transformations work correctly", {
   cube_trans <- get_trans("root_cube")
   expect_equal(cube_trans$transform(27), 3)
   expect_equal(cube_trans$inverse(3), 27)
-  expect_equal(cube_trans$inverse(-1), 0)  # Edge case: negative input
+  expect_equal(cube_trans$inverse(-1), -1)  # Edge case: negative input
 
   # Test root_4 transformation
   fourth_trans <- get_trans("root_fourth")
@@ -140,10 +140,18 @@ test_that("get_trans transformations work correctly", {
   fifth_trans <- get_trans("root_fifth")
   expect_equal(fifth_trans$transform(32), 2)
   expect_equal(fifth_trans$inverse(2), 32)
-  expect_equal(fifth_trans$inverse(-1), 0)  # Edge case: negative input
+  expect_equal(fifth_trans$inverse(-1), -1)  # Edge case: negative input
 
   # Test asinh transformation
   asinh_trans <- get_trans("asinh")
   expect_equal(asinh_trans$transform(0), 0)
   expect_equal(asinh_trans$inverse(0), 0)
+})
+
+test_that("signed transforms preserve negative values", {
+  for (name in c("root_cube", "root_fifth", "pseudo_log")) {
+    tr <- get_trans(name)
+    x <- c(-32, 0, 32)
+    expect_equal(tr$inverse(tr$transform(x)), x)
+  }
 })

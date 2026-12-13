@@ -40,7 +40,7 @@ The function:
 Euclidean distance (via \code{\link[FNN:get.knn]{FNN::get.knn()}}).
 \item Constructs a shared-nearest-neighbour (SNN) graph where the
 edge weight between two observations equals the number of
-shared neighbours.
+shared neighbours, including each observation in its own neighbourhood. A link from either observation creates one undirected edge.
 \item Applies Louvain community detection on the SNN graph.
 }
 }

@@ -29,7 +29,7 @@
 #'    Euclidean distance (via [FNN::get.knn()]).
 #' 3. Constructs a shared-nearest-neighbour (SNN) graph where the
 #'    edge weight between two observations equals the number of
-#'    shared neighbours.
+#'    shared neighbours, including each observation in its own neighbourhood. A link from either observation creates one undirected edge.
 #' 4. Applies Louvain community detection on the SNN graph.
 #'
 #' @export
@@ -47,10 +47,14 @@ cluster_louvain <- function(data, vars = NULL, k = 15L, resolution = 1) {
   .cluster_louvain_validate(data, vars, k, resolution)
 
   if (is.null(vars)) {
-    vars <- colnames(data)
+    vars <- seq_len(ncol(data))
   }
 
   mat <- as.matrix(data[, vars, drop = FALSE])
+  if (!is.numeric(mat) || !ncol(mat) || any(!is.finite(mat)) ||
+      any(apply(mat, 2, stats::sd) == 0)) {
+    stop("Clustering requires finite, nonconstant numeric variables.", call. = FALSE)
+  }
   mat <- scale(mat)
 
   knn <- FNN::get.knn(mat, k = min(k, nrow(mat) - 1L))
@@ -71,10 +75,10 @@ cluster_louvain <- function(data, vars = NULL, k = 15L, resolution = 1) {
       stop("All `vars` must be column names of `data`.", call. = FALSE)
     }
   }
-  if (!is.numeric(k) || length(k) != 1L || k < 1L) {
+  if (!is.numeric(k) || length(k) != 1L || !is.finite(k) || k < 1L || k != floor(k)) {
     stop("`k` must be a positive integer.", call. = FALSE)
   }
-  if (!is.numeric(resolution) || length(resolution) != 1L || resolution <= 0) {
+  if (!is.numeric(resolution) || length(resolution) != 1L || !is.finite(resolution) || resolution <= 0) {
     stop("`resolution` must be a positive number.", call. = FALSE)
   }
   invisible(NULL)
@@ -96,30 +100,15 @@ cluster_louvain <- function(data, vars = NULL, k = 15L, resolution = 1) {
     c(i, as.integer(nn_idx[i, ]))
   })
 
-  # Collect SNN edges
-  edges_from <- integer(0)
-  edges_to <- integer(0)
-  weights <- numeric(0)
-
-  for (i in seq_len(n)) {
-    for (j in seq_len(k)) {
-      neighbour <- nn_idx[i, j]
-      if (neighbour <= i) next
-      shared <- length(intersect(nb_sets[[i]], nb_sets[[neighbour]]))
-      if (shared > 0L) {
-        edges_from <- c(edges_from, i)
-        edges_to <- c(edges_to, neighbour)
-        weights <- c(weights, shared)
-      }
-    }
-  }
-
+  # Take the union of directed neighbourhoods before scoring undirected pairs.
+  from <- rep(seq_len(n), times = k)
+  to <- as.vector(nn_idx)
+  edges <- unique(cbind(pmin(from, to), pmax(from, to)))
+  weights <- vapply(seq_len(nrow(edges)), function(i) {
+    length(intersect(nb_sets[[edges[i, 1]]], nb_sets[[edges[i, 2]]]))
+  }, integer(1))
   g <- igraph::make_empty_graph(n = n, directed = FALSE)
-  if (length(edges_from) > 0L) {
-    edge_list <- as.vector(rbind(edges_from, edges_to))
-    g <- igraph::add_edges(g, edge_list, weight = weights)
-  }
-  g
+  igraph::add_edges(g, as.vector(t(edges)), weight = weights)
 }
 
 #' @md

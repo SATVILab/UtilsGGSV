@@ -149,3 +149,13 @@ test_that("cluster_louvain_merge passes merge params through", {
   expect_type(result, "list")
   expect_equal(nrow(result$assign), nrow(mat))
 })
+
+test_that("one-way neighbour links survive reversing the rows", {
+  graph <- function(x) .cluster_louvain_snn_graph(list(nn.index = matrix(x)))
+  weights <- function(g) as.matrix(igraph::as_adjacency_matrix(g, attr = "weight", sparse = FALSE))
+  a <- weights(graph(c(2, 1, 2)))
+  b <- weights(graph(c(2, 3, 2)))
+  expect_equal(a, b[3:1, 3:1])
+  expect_equal(a[2, 3], 1)
+  expect_error(cluster_louvain(matrix(1:4), k = 1.5), "integer")
+})
