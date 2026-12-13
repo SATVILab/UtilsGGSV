@@ -48,7 +48,23 @@
 #' thresholds <- list(var1 = 0, var2 = 0)
 #' cluster_merge_bin(mat, cl, thresholds)
 cluster_merge_bin <- function(data, cluster, thresholds) {
+  if (is.data.frame(data)) data <- as.data.frame(data)
+  if (!nrow(data) || length(cluster) != nrow(data) || anyNA(cluster)) {
+    stop("Supply one non-missing cluster label per row.")
+  }
   vars <- names(thresholds)
+  if (!length(vars) || anyNA(vars) || any(!nzchar(vars)) || anyDuplicated(vars) ||
+      !all(vars %in% colnames(data))) {
+    stop("Supply unique threshold names matching the data columns.")
+  }
+  for (v in vars) {
+    x <- data[, v]
+    cuts <- thresholds[[v]]
+    if (!is.numeric(x) || any(!is.finite(x)) || !is.numeric(cuts) ||
+        !length(cuts) || any(!is.finite(cuts))) {
+      stop("Expected finite numeric values and thresholds for ", v)
+    }
+  }
   cluster_uniq <- unique(cluster)
 
   label_tbl <- .cluster_merge_bin_label(

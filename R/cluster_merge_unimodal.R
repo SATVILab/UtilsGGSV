@@ -90,7 +90,11 @@ cluster_merge_unimodal <- function(data,
   }
 
   # current cluster assignment (one per observation)
+  if (is.data.frame(data)) data <- as.data.frame(data)
   current_cluster <- merge_result$assign$merged
+  if (length(current_cluster) != nrow(data) || anyNA(current_cluster)) {
+    stop("Supply one non-missing merged label per row.")
+  }
   orig_cluster    <- merge_result$assign$orig
 
   # resolve min_mode_dist to a named vector
